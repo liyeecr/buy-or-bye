@@ -17,21 +17,70 @@ st.set_page_config(
 # Warna sederhana agar sesuai dengan tema kelompok
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap');
+
+:root {
+    --ink: #34334A;
+    --muted: #77758B;
+    --coral: #FF806B;
+    --coral-dark: #F16E5B;
+    --peach: #FFF0E9;
+    --lilac: #F0EDFF;
+    --mint: #E4F7EF;
+    --sky: #EAF5FF;
+}
+
+html, body, [class*="css"], .stApp {
+    font-family: 'Nunito', sans-serif;
+    color: var(--ink);
+}
 .stApp {
-    background-color: #EAF7FC;
+    background: linear-gradient(145deg, #FFF8F3 0%, #F4F2FF 52%, #EFF8FF 100%);
 }
 [data-testid="stSidebar"] {
-    background-color: #FFF4E8;
+    background: #FFF1E9;
+    border-right: 1px solid #F6DED3;
 }
-h1, h2, h3 {
-    color: #C95F0E;
+[data-testid="stSidebar"] * { font-family: 'Nunito', sans-serif; }
+h1, h2, h3, h4 {
+    font-family: 'Poppins', sans-serif !important;
+    color: #39364F;
+    letter-spacing: -0.5px;
 }
-.stButton button, .stDownloadButton button {
-    background-color: #E8731A;
+p, label, .stCaption { color: var(--muted); }
+[data-testid="stMetric"] {
+    background: rgba(255,255,255,0.82);
+    border: 1px solid #F1E7E4;
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: 0 5px 18px rgba(78, 62, 91, 0.05);
+}
+.stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button {
+    background: var(--coral);
     color: white;
-    border-radius: 12px;
-    border: none;
+    border: 0;
+    border-radius: 14px;
+    padding: 0.55rem 1.1rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    transition: all 0.2s ease;
 }
+.stButton button:hover, .stDownloadButton button:hover, [data-testid="stFormSubmitButton"] button:hover {
+    background: var(--coral-dark);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(241, 110, 91, 0.22);
+}
+.stTextInput input, .stNumberInput input, .stSelectbox div[data-baseweb="select"] > div,
+.stTextArea textarea, .stDateInput input {
+    border-radius: 13px;
+}
+button[data-baseweb="tab"] {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background: var(--coral); }
+hr { border-color: #EDE5E8; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -266,11 +315,17 @@ st.sidebar.caption(
 # Judul dan tab aplikasi
 # -----------------------------
 st.markdown(
-    "<h1 style='background-color:#E8731A; color:white; "
-    "padding:18px; border-radius:15px;'>🛒 BUY OR BYE</h1>",
+    "<div style='background:linear-gradient(115deg,#FF806B,#FFAA91); "
+    "color:white;padding:22px 24px;border-radius:22px; "
+    "box-shadow:0 9px 22px rgba(241,110,91,.18);'>"
+    "<div style='font-size:13px;font-weight:800;letter-spacing:2px;opacity:.95;'>"
+    "SMART SPENDING, HAPPY LIVING ✨</div>"
+    "<div style='font-family:Poppins,sans-serif;font-size:34px;font-weight:800;'>"
+    "🛒 BUY OR BYE</div>"
+    "<div style='font-size:15px;font-weight:700;'>Pause dulu, checkout kemudian!</div></div>",
     unsafe_allow_html=True
 )
-st.write("Belanja cerdas, uang aman. Bantu mengendalikan impulse buying.")
+st.write("Biar wishlist tetap happy, tapi dompet juga aman. Yuk, belanja lebih mindful! 💗")
 
 tab_evaluasi, tab_prioritas, tab_dana, tab_riwayat = st.tabs([
     "🛍️ Evaluasi",
